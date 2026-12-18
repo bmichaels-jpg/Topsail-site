@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Northstar Mobile Detailing | Website preview by Topsail Solutions</title>
+<meta name="description" content="Sample website by Topsail Solutions for Northstar Mobile Detailing, a made-up car detailing business: packages, add-ons and a price builder.">
+<link rel="canonical" href="https://topsailsolutions.com/samples/northstar-mobile-detailing.html">
+<title>Northstar Mobile Detailing | Topsail Solutions sample site</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&display=swap" rel="stylesheet">
@@ -85,8 +87,8 @@
   .pk ul { list-style: none; margin-bottom: 28px; }
   .pk li { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15.5px; }
   .pk li::before { content: "✓"; color: var(--accent); font-weight: 800; width: 14px; flex: none; }
-  .pk li.no { color: #5D6570; }
-  .pk li.no::before { content: "–"; color: #5D6570; }
+  .pk li.no { color: #8A929D; }
+  .pk li.no::before { content: "–"; color: #8A929D; }
   .pk .btn { margin-top: auto; justify-content: center; }
   .pk-note { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
@@ -141,7 +143,7 @@
 
   @media (max-width: 980px) {
     nav a:not(.btn) { display: none; }
-    .hero > .wrap, .area { grid-template-columns: 1fr; }
+    .hero > .wrap, .area { grid-template-columns: minmax(0, 1fr); }
     .hero { padding-top: 48px; }
     .pk, .addons { grid-template-columns: 1fr; }
     .pk article { border-left: none; border-top: 1px solid var(--line); }
@@ -160,7 +162,13 @@
     .bar { display: grid; }
     footer { padding-bottom: 120px; }
     .logo span { display: none; }
+    .logo b { font-size: 21px; }
+    nav .btn { padding: 10px 12px; font-size: 12px; }
+    .hero h1 { font-size: 46px; }
+    .hero .ctas { flex-direction: column; align-items: center; }
   }
+  .powered { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+  .powered img { height: 21px; width: auto; }
 </style>
 </head>
 <body>
@@ -214,7 +222,7 @@
     </div>
     <div class="proof">
       <ul class="wrap">
-        <li><b><span class="star">★</span> 4.9</b><span>112 Google reviews</span></li>
+        <li><b><span class="star">★</span> Google</b><span>Your rating shows here</span></li>
         <li><b>100%</b><span>Mobile, we come to you</span></li>
         <li><b>7 days</b><span>8 AM to 6 PM</span></li>
         <li><b>Water + power</b><span>We bring our own</span></li>
@@ -365,7 +373,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Northstar Mobile Detailing · Sample business</span>
-    <span>Sample website by Topsail Solutions · <a href="https://topsailsolutions.com/#examples">topsailsolutions.com</a></span>
+    <a class="powered" href="https://topsailsolutions.com/"><span>Powered by</span><img src="/assets/topsail-horizontal-white.svg" alt="Topsail Solutions" width="130" height="21"></a>
   </div>
 </footer>
 

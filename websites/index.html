@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small Business Website Design | Topsail Solutions</title>
-<meta name="description" content="Clean, fast websites for local service businesses, built to turn visitors into calls and bookings. Live in about a week, with hosting and small edits included.">
+<meta name="description" content="Custom, fast websites for small businesses, built to turn visitors into calls and bookings. Live in about a week, with hosting and small edits included.">
 <meta property="og:title" content="Small Business Website Design | Topsail Solutions">
-<meta property="og:description" content="Clean, fast websites for local service businesses, built to turn visitors into calls and bookings. Live in about a week, with hosting and small edits included.">
-<meta property="og:image" content="https://topsailsolutions.com/assets/og-image.png">
+<meta property="og:description" content="Custom, fast websites for small businesses, built to turn visitors into calls and bookings. Live in about a week, with hosting and small edits included.">
+<meta property="og:image" content="https://topsailsolutions.com/assets/og-image.jpg">
 <meta property="og:url" content="https://topsailsolutions.com/websites/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Topsail Solutions">
@@ -21,7 +21,7 @@
    "@type": "Service",
    "name": "Websites",
    "serviceType": "Websites",
-   "description": "Clean, fast websites for local service businesses, built to turn visitors into calls and bookings. Live in about a week, with hosting and small edits included.",
+   "description": "Custom, fast websites for small businesses, built to turn visitors into calls and bookings. Live in about a week, with hosting and small edits included.",
    "url": "https://topsailsolutions.com/websites/",
    "areaServed": {
     "@type": "Country",
@@ -67,7 +67,7 @@
      "name": "Do I own the domain?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. The site goes on a domain you own. If you don’t have one yet, we’ll help you get it."
+      "text": "Yes. The site goes on a domain you own. If you don't have one yet, we'll help you get it."
      }
     },
     {
@@ -83,7 +83,15 @@
      "name": "Will my site show up on Google?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "We set up the basics Google needs to find and list your site. Ranking higher takes time and ongoing work, which our SEO and marketing service covers."
+      "text": "We set up the basics Google needs to find and list your site. Ranking higher takes time and ongoing work, which our SEO & reviews service covers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you add online booking?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We can link the Book button to the booking tool you already use, or connect it to a Topsail CRM."
      }
     },
     {
@@ -93,14 +101,6 @@
       "@type": "Answer",
       "text": "Only if you want it to. Every site gets its own design, colors and layout, built around your business and brand."
      }
-    },
-    {
-     "@type": "Question",
-     "name": "Can you add online booking?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. We can link the Book button to the booking tool you already use, or set one up for you."
-     }
     }
    ]
   }
@@ -109,6 +109,7 @@
 </script>
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/topsail-favicon-navy.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,7 +186,8 @@
   /* hero */
   .hero { padding: 72px 0 96px; }
   .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-  .hero h1 { margin-bottom: 26px; }
+  .hero h1 { margin-bottom: 26px; font-size: clamp(44px, 5.6vw, 68px); }
+  .hero h1 .l2 { display: block; }
   .hero .lede { margin-bottom: 36px; }
   .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
   .hero .who { margin-top: 30px; font-size: 15px; color: var(--muted); }
@@ -204,7 +206,7 @@
   .stops .nm { font-size: 14px; font-weight: 600; line-height: 1.3; }
   .stops .sub { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
   .stops .st { display: block; font-size: 12px; color: var(--ink); font-weight: 500; margin-top: 2px; }
-  .stops li.done { opacity: .6; }
+  .stops li.done .st { color: var(--muted); }
   .cap { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
   .demo-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
 
@@ -242,6 +244,8 @@
   .svc-card .more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 15px; text-decoration: none; }
   .svc-card .more:hover { text-decoration: underline; text-underline-offset: 4px; }
   .svc-grid { grid-template-columns: repeat(3, 1fr); }
+  .svc-cta { margin-top: 36px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .svc-cta p { color: var(--muted); }
   .svc-card.start-here { background: var(--mist); border-color: var(--mist); justify-content: center; }
   .svc-card.start-here .what { margin-bottom: 24px; }
   .svc-card.start-here .btn { align-self: flex-start; }
@@ -398,7 +402,7 @@
     .stops li:nth-child(2) { animation-delay: .12s; } .stops li:nth-child(3) { animation-delay: .24s; } .stops li:nth-child(4) { animation-delay: .36s; }
     @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
     .stops li.done { animation-name: arrive-done; }
-    @keyframes arrive-done { from { opacity: 0; transform: translateY(8px); } to { opacity: .6; } }
+    @keyframes arrive-done { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
   }
 
   @media (max-width: 960px) {
@@ -423,6 +427,22 @@
     .about .wrap { padding-top: 64px; }
     .about { padding-bottom: 64px; }
   }
+
+  /* phones: stacked buttons are centered (ruleset 5.4) */
+  @media (max-width: 720px) {
+    .hero .ctas, .shero .ctas { flex-direction: column; align-items: center; }
+    .svc-cta { flex-direction: column; text-align: center; }
+  }
+  /* sticky call-to-action on phones (launch checklist 11) */
+  .mbar { display: none; }
+  @media (max-width: 720px) {
+    .mbar { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; }
+    .mbar .btn { display: block; text-align: center; box-shadow: 0 12px 28px -10px rgba(5,32,75,.55); }
+    body { padding-bottom: 84px; }
+  }
+  .site picture { display: block; }
+  .related { margin-top: 32px; font-size: 17px; }
+  .shero .note + .note { margin-top: 6px; }
 
   /* service pages */
   .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
@@ -483,11 +503,10 @@
     <div class="right">
       <nav aria-label="Main">
         <a href="/#services">Services</a>
-        <a href="/operations-systems/">Operations</a>
-        <a href="/automation/">Automation</a>
-        <a href="/lead-replies/">Lead replies</a>
+        <a href="/seo-marketing/">SEO &amp; reviews</a>
         <a href="/websites/" aria-current="page">Websites</a>
-        <a href="/seo-marketing/">SEO &amp; marketing</a>
+        <a href="/crm/">CRMs</a>
+        <a href="/blog/">Articles</a>
         <a class="btn btn-solid" href="https://calendar.app.google/v4ggiAKEeKAygCyT6" target="_blank" rel="noopener">Book a call</a>
       </nav>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="lbl">Menu</span></button>
@@ -496,11 +515,10 @@
   <nav class="mnav" id="mnav" aria-label="Pages" hidden>
     <a href="/">Home</a>
     <a href="/#services">Services</a>
-    <a href="/operations-systems/">Operations</a>
-    <a href="/automation/">Automation</a>
-    <a href="/lead-replies/">Lead replies</a>
+    <a href="/seo-marketing/">SEO &amp; reviews</a>
     <a href="/websites/" aria-current="page">Websites</a>
-    <a href="/seo-marketing/">SEO &amp; marketing</a>
+    <a href="/crm/">CRMs</a>
+    <a href="/blog/">Articles</a>
     <a href="/#about">About</a>
     <a class="btn btn-solid" href="https://calendar.app.google/v4ggiAKEeKAygCyT6" target="_blank" rel="noopener">Book a call</a>
   </nav>
@@ -510,37 +528,38 @@
   <section class="shero">
     <div class="wrap"><div>
       <p class="crumbs"><a href="/">Home</a> &rsaquo; Websites</p>
-      <h1>A website that brings in calls, not just visitors.</h1>
-      <p class="lede">Topsail builds clean, fast websites for local service businesses. Your services, hours and reviews up front, with buttons that make it easy to call or book from a phone.</p>
+      <h1>A website that brings in calls.</h1>
+      <p class="lede">Topsail builds fast websites designed from scratch for your business. Your services, prices and reviews sit up front, and the Call and Book buttons are always one tap away on a phone.</p>
       <div class="ctas"><a class="btn btn-solid" href="https://calendar.app.google/v4ggiAKEeKAygCyT6" target="_blank" rel="noopener">Book a free call</a><a class="btn btn-line" href="#how">How it works</a></div>
       <p class="note">Live in about a week, on the domain you own.</p>
+      <p class="note">Areas served: small businesses anywhere in the US, set up remotely.</p>
     </div></div>
   </section>
   <section class="pain" aria-labelledby="pain-h">
     <div class="wrap">
-      <h2 id="pain-h">Why most small business sites don’t work</h2>
-      <ul style="margin-top:36px"><li><h3>They’re hard to use on a phone</h3><p>Most visitors are on a phone. Tiny text and buried phone numbers send them back to search.</p></li><li><h3>They don’t say what you do</h3><p>Visitors should know your services, area and hours in five seconds.</p></li><li><h3>Nobody can find them</h3><p>A site Google doesn’t know about can’t bring in new customers.</p></li></ul>
+      <h2 id="pain-h">Why most small business sites don&#x27;t work</h2>
+      <ul style="margin-top:36px"><li><h3>They&#x27;re hard to use on a phone</h3><p>Most visitors are on a phone. Tiny text and buried phone numbers send them back to search.</p></li><li><h3>They don&#x27;t say what you do</h3><p>Visitors should know your services, area and hours in five seconds.</p></li><li><h3>Nobody can find them</h3><p>A site Google doesn&#x27;t know about can&#x27;t bring in new customers.</p></li></ul>
     </div>
   </section>
   <section class="feat svcfeat" aria-labelledby="feat-h">
     <div class="wrap">
-      <div class="intro"><h2 id="feat-h">What’s included</h2><p>Everything a local service business needs to turn a visit into a call or booking.</p></div>
-      <dl><div><dt>Built for phones first</dt><dd>Fast to load and easy to read on any screen.</dd></div><div><dt>Call and Book buttons</dt><dd>One tap to call, text or book, right where visitors need them.</dd></div><div><dt>Services, prices and hours</dt><dd>The answers customers want, up front, so they don’t have to ask.</dd></div><div><dt>Your Google reviews</dt><dd>Your rating, with a link to your reviews, to build trust fast.</dd></div><div><dt>Set up for Google</dt><dd>Page titles, a sitemap and Search Console set up so Google can find and list your site.</dd></div><div><dt>Hosting and small edits</dt><dd>Hosting is included, and small updates are handled for you.</dd></div></dl>
+      <div class="intro"><h2 id="feat-h">What&#x27;s included</h2><p>Everything a small business needs to turn a visit into a call or booking.</p></div>
+      <dl><div><dt>Your own design</dt><dd>Colors, fonts and layout built around your brand.</dd></div><div><dt>Built for phones</dt><dd>Fast to load and easy to read, with one-tap Call and Book buttons.</dd></div><div><dt>Services, prices and hours</dt><dd>The answers customers want, up front, so they don&#x27;t have to ask.</dd></div><div><dt>Your Google reviews</dt><dd>Your rating and a link to your reviews, right where visitors decide.</dd></div><div><dt>Set up for Google</dt><dd>Page titles, a sitemap and Search Console set up so Google can find and list your site.</dd></div><div><dt>Hosting and small edits</dt><dd>Hosting is included, and small updates are handled for you.</dd></div></dl>
       <div class="also"><h3>See sample sites</h3><p>Three made-up businesses, three different designs. Yours is built around your business and brand.</p>
           <div class="sites three" style="margin-top:20px">
           <a class="site" href="/samples/fern-hollow-yoga.html" target="_blank" rel="noopener">
             <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/samples/yoga.jpg" alt="Sample website for Fern Hollow Yoga, a made-up yoga studio, with a soft cream and sage design" width="960" height="600" loading="lazy">
+            <picture><source srcset="/assets/samples/yoga.webp" type="image/webp"><img src="/assets/samples/yoga.jpg" alt="Sample website for Fern Hollow Yoga, a made-up yoga studio, with a soft cream and sage design" width="960" height="600" loading="lazy"></picture>
             <div class="cap2"><div><b>Fern Hollow Yoga</b><small>Soft and calm, with a class schedule</small></div><span>Open &rarr;</span></div>
           </a>
           <a class="site" href="/samples/northstar-mobile-detailing.html" target="_blank" rel="noopener">
             <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/samples/detail.jpg" alt="Sample website for Northstar Mobile Detailing, a made-up car detailing business, with a dark, bold design" width="960" height="600" loading="lazy">
+            <picture><source srcset="/assets/samples/detail.webp" type="image/webp"><img src="/assets/samples/detail.jpg" alt="Sample website for Northstar Mobile Detailing, a made-up car detailing business, with a dark, bold design" width="960" height="600" loading="lazy"></picture>
             <div class="cap2"><div><b>Northstar Mobile Detailing</b><small>Dark and bold, with a price builder</small></div><span>Open &rarr;</span></div>
           </a>
           <a class="site" href="/samples/kestrel-mobile-lab.html" target="_blank" rel="noopener">
             <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/samples/lab.jpg" alt="Sample website for Kestrel Mobile Lab, a made-up mobile phlebotomy business, with a bright, modern design" width="960" height="600" loading="lazy">
+            <picture><source srcset="/assets/samples/lab.webp" type="image/webp"><img src="/assets/samples/lab.jpg" alt="Sample website for Kestrel Mobile Lab, a made-up mobile phlebotomy business, with a bright, modern design" width="960" height="600" loading="lazy"></picture>
             <div class="cap2"><div><b>Kestrel Mobile Lab</b><small>Bright and modern, with 3-step booking</small></div><span>Open &rarr;</span></div>
           </a>
           </div></div>
@@ -555,13 +574,13 @@
   <section class="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <h2 id="faq-h">Common questions</h2>
-      <div><details><summary>How long does it take?</summary><p>About a week from when we have your info, including a round of changes.</p></details><details><summary>Do I own the domain?</summary><p>Yes. The site goes on a domain you own. If you don’t have one yet, we’ll help you get it.</p></details><details><summary>Can you redo my current site?</summary><p>Yes. We can rebuild an existing site and point your current domain to it.</p></details><details><summary>Will my site show up on Google?</summary><p>We set up the basics Google needs to find and list your site. Ranking higher takes time and ongoing work, which our SEO and marketing service covers.</p></details><details><summary>Will my site look like the samples?</summary><p>Only if you want it to. Every site gets its own design, colors and layout, built around your business and brand.</p></details><details><summary>Can you add online booking?</summary><p>Yes. We can link the Book button to the booking tool you already use, or set one up for you.</p></details></div>
+      <div><details><summary>How long does it take?</summary><p>About a week from when we have your info, including a round of changes.</p></details><details><summary>Do I own the domain?</summary><p>Yes. The site goes on a domain you own. If you don&#x27;t have one yet, we&#x27;ll help you get it.</p></details><details><summary>Can you redo my current site?</summary><p>Yes. We can rebuild an existing site and point your current domain to it.</p></details><details><summary>Will my site show up on Google?</summary><p>We set up the basics Google needs to find and list your site. Ranking higher takes time and ongoing work, which our SEO &amp; reviews service covers.</p></details><details><summary>Can you add online booking?</summary><p>Yes. We can link the Book button to the booking tool you already use, or connect it to a Topsail CRM.</p></details><details><summary>Will my site look like the samples?</summary><p>Only if you want it to. Every site gets its own design, colors and layout, built around your business and brand.</p></details></div>
     </div>
   </section>
   <section class="call" aria-labelledby="call-h">
     <div class="wrap">
-      <h2 id="call-h">Let’s see what this looks like for you</h2>
-      <p>Pick a time for a free 20-minute video call. We’ll look at how you work today and where Topsail can take work off your plate.</p>
+      <h2 id="call-h">Let's talk about your business</h2>
+      <p>Pick a time for a free 20-minute video call. We'll look at where your customers come from today and where you're losing them.</p>
       <a class="btn btn-solid" href="https://calendar.app.google/v4ggiAKEeKAygCyT6" target="_blank" rel="noopener">Book a free call</a>
       <p class="small">Or email <a href="mailto:bmichaels@topsailsolutions.com">bmichaels@topsailsolutions.com</a></p>
     </div>
@@ -569,7 +588,7 @@
   <section class="others" aria-labelledby="oth-h">
     <div class="wrap">
       <h2 id="oth-h">Other ways we help</h2>
-      <ul><li><a href="/operations-systems/"><b>Operations systems</b><span>Scheduling, dispatch, routes and tracking in one system.</span></a></li><li><a href="/automation/"><b>Automation</b><span>Follow-ups, reviews and reports that run on their own.</span></a></li><li><a href="/lead-replies/"><b>Lead replies</b><span>Every new lead answered in minutes, with your OK.</span></a></li><li><a href="/seo-marketing/"><b>SEO &amp; marketing</b><span>Get found on Google and keep customers coming back.</span></a></li></ul>
+      <ul><li><a href="/seo-marketing/"><b>SEO &amp; reviews</b><span>Get found on Google and win the click with reviews.</span></a></li><li><a href="/crm/"><b>CRMs</b><span>Leads, bookings and follow-ups in one place.</span></a></li></ul>
     </div>
   </section>
 </main>
@@ -580,11 +599,14 @@
     <div class="links">
       <a href="mailto:bmichaels@topsailsolutions.com">bmichaels@topsailsolutions.com</a>
       <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
       <span>© 2026 Topsail Solutions</span>
     </div>
-    <nav class="svcs" aria-label="Services"><a href="/operations-systems/">Operations systems</a><a href="/automation/">Automation</a><a href="/lead-replies/">Lead replies</a><a href="/websites/">Websites</a><a href="/seo-marketing/">SEO &amp; marketing</a></nav>
+    <nav class="svcs" aria-label="Services"><a href="/seo-marketing/">SEO &amp; reviews</a><a href="/websites/">Websites</a><a href="/crm/">CRMs</a><a href="/blog/">Articles</a></nav>
   </div>
 </footer>
+
+<div class="mbar"><a class="btn btn-solid" href="https://calendar.app.google/v4ggiAKEeKAygCyT6" target="_blank" rel="noopener">Book a free call</a></div>
 
 <script>
   (function () {

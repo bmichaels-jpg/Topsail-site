@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Kestrel Mobile Lab | Website preview by Topsail Solutions</title>
+<meta name="description" content="Sample website by Topsail Solutions for Kestrel Mobile Lab, a made-up mobile phlebotomy business: ZIP checker and 3-step booking.">
+<link rel="canonical" href="https://topsailsolutions.com/samples/kestrel-mobile-lab.html">
+<title>Kestrel Mobile Lab | Topsail Solutions sample site</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --blue: #2563EB;
-    --teal: #0EA5A4;
-    --grad: linear-gradient(120deg, #2563EB 0%, #0EA5A4 100%);
+    --teal: #0B7271;
+    --grad: linear-gradient(120deg, #2563EB 0%, #0B7271 100%);
     --ink: #0F172A;
     --muted: #5B6B82;
     --soft: #F2F6FC;
@@ -189,6 +191,10 @@
     .navbar nav .btn { padding: 10px 14px; font-size: 14px; }
     .bar { display: grid; }
   }
+  .zip.err { border-color: #B42318; box-shadow: 0 0 0 3px #FDE2E0; }
+  .zip-msg.err { color: #B42318; }
+  .powered { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+  .powered img { height: 21px; width: auto; }
 </style>
 </head>
 <body>
@@ -216,13 +222,13 @@
       <p class="lede">A certified phlebotomist comes to your home, office or facility. No waiting room, no driving across town. Results go straight to your doctor.</p>
       <form class="zip" id="zipform" onsubmit="return false;">
         <label for="zipin" style="position:absolute;left:-9999px">Your ZIP code</label>
-        <input id="zipin" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code" autocomplete="postal-code">
+        <input id="zipin" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code" autocomplete="postal-code" aria-describedby="zipmsg">
         <button class="btn btn-grad" type="submit">Check my area</button>
       </form>
       <p class="zip-msg" id="zipmsg" role="status"></p>
       <div class="trust"><span>Certified phlebotomists</span><span>Open 7 days</span><span>Draws from 6 AM</span></div>
       <div class="stats">
-        <div><b>5.0 ★</b><span>48 Google reviews</span></div>
+        <div><b>★ Google</b><span>Your rating shows here</span></div>
         <div><b>$75</b><span>Routine draws from</span></div>
         <div><b>6 AM</b><span>Early fasting draws</span></div>
         <div><b>7 days</b><span>Open every day</span></div>
@@ -332,7 +338,7 @@
           <div><b>Call or text</b><span><a href="tel:5550100142">(555) 010-0142</a></span></div>
           <div><b>Area</b><span>Metro area and nearby towns</span></div>
         </div>
-        <div class="rating"><b>5.0</b><div><span class="s">★★★★★</span><small>48 Google reviews · <a href="#faq">Read them on Google</a></small></div></div>
+        <div class="rating"><b style="color:var(--blue)" aria-hidden="true">★</b><div><strong>Google reviews</strong><small>Your real rating and review count show here, with a link to read them on Google.</small></div></div>
       </div>
       <div class="card faq">
         <h2>Questions</h2>
@@ -354,7 +360,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Kestrel Mobile Lab · Sample business</span>
-    <span>Sample website by Topsail Solutions · <a href="https://topsailsolutions.com/#examples">topsailsolutions.com</a></span>
+    <a class="powered" href="https://topsailsolutions.com/"><span>Powered by</span><img src="/assets/topsail-horizontal-navy.svg" alt="Topsail Solutions" width="130" height="21"></a>
   </div>
 </footer>
 
@@ -367,8 +373,11 @@
   (function () {
     // zip checker (demo)
     document.getElementById('zipform').addEventListener('submit', function () {
-      var v = document.getElementById('zipin').value.trim(), m = document.getElementById('zipmsg');
-      m.textContent = /^\d{5}$/.test(v) ? 'Good news: we come to ' + v + '. Book a visit below.' : 'Enter a 5-digit ZIP code.';
+      var inp = document.getElementById('zipin'), v = inp.value.trim(), m = document.getElementById('zipmsg'), f = document.getElementById('zipform');
+      var ok = /^\d{5}$/.test(v);
+      f.classList.toggle('err', !ok); m.classList.toggle('err', !ok);
+      if (ok) { inp.removeAttribute('aria-invalid'); m.textContent = 'Good news: we come to ' + v + '. Book a visit below.'; }
+      else { inp.setAttribute('aria-invalid', 'true'); m.textContent = 'Please enter a 5-digit ZIP code, like 35203.'; inp.focus(); }
     });
     // option groups
     document.querySelectorAll('[data-group]').forEach(function (g) {

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Articles for Small Business Owners | Topsail Solutions</title>
-<meta name="description" content="Practical guides for small business owners on getting more customers, saving office time and getting found on Google.">
+<meta name="description" content="Practical guides for small business owners on getting found on Google, winning more customers and keeping them coming back.">
 <meta property="og:title" content="Articles for Small Business Owners | Topsail Solutions">
-<meta property="og:description" content="Practical guides for small business owners on getting more customers, saving office time and getting found on Google.">
-<meta property="og:image" content="https://topsailsolutions.com/assets/og-image.png">
+<meta property="og:description" content="Practical guides for small business owners on getting found on Google, winning more customers and keeping them coming back.">
+<meta property="og:image" content="https://topsailsolutions.com/assets/og-image.jpg">
 <meta property="og:url" content="https://topsailsolutions.com/blog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Topsail Solutions">
@@ -34,6 +34,7 @@
 </script>
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/topsail-favicon-navy.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,7 +111,8 @@
   /* hero */
   .hero { padding: 72px 0 96px; }
   .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-  .hero h1 { margin-bottom: 26px; }
+  .hero h1 { margin-bottom: 26px; font-size: clamp(44px, 5.6vw, 68px); }
+  .hero h1 .l2 { display: block; }
   .hero .lede { margin-bottom: 36px; }
   .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
   .hero .who { margin-top: 30px; font-size: 15px; color: var(--muted); }
@@ -129,7 +131,7 @@
   .stops .nm { font-size: 14px; font-weight: 600; line-height: 1.3; }
   .stops .sub { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
   .stops .st { display: block; font-size: 12px; color: var(--ink); font-weight: 500; margin-top: 2px; }
-  .stops li.done { opacity: .6; }
+  .stops li.done .st { color: var(--muted); }
   .cap { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
   .demo-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
 
@@ -167,6 +169,8 @@
   .svc-card .more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 15px; text-decoration: none; }
   .svc-card .more:hover { text-decoration: underline; text-underline-offset: 4px; }
   .svc-grid { grid-template-columns: repeat(3, 1fr); }
+  .svc-cta { margin-top: 36px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .svc-cta p { color: var(--muted); }
   .svc-card.start-here { background: var(--mist); border-color: var(--mist); justify-content: center; }
   .svc-card.start-here .what { margin-bottom: 24px; }
   .svc-card.start-here .btn { align-self: flex-start; }
@@ -323,7 +327,7 @@
     .stops li:nth-child(2) { animation-delay: .12s; } .stops li:nth-child(3) { animation-delay: .24s; } .stops li:nth-child(4) { animation-delay: .36s; }
     @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
     .stops li.done { animation-name: arrive-done; }
-    @keyframes arrive-done { from { opacity: 0; transform: translateY(8px); } to { opacity: .6; } }
+    @keyframes arrive-done { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
   }
 
   @media (max-width: 960px) {
@@ -348,6 +352,22 @@
     .about .wrap { padding-top: 64px; }
     .about { padding-bottom: 64px; }
   }
+
+  /* phones: stacked buttons are centered (ruleset 5.4) */
+  @media (max-width: 720px) {
+    .hero .ctas, .shero .ctas { flex-direction: column; align-items: center; }
+    .svc-cta { flex-direction: column; text-align: center; }
+  }
+  /* sticky call-to-action on phones (launch checklist 11) */
+  .mbar { display: none; }
+  @media (max-width: 720px) {
+    .mbar { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; }
+    .mbar .btn { display: block; text-align: center; box-shadow: 0 12px 28px -10px rgba(5,32,75,.55); }
+    body { padding-bottom: 84px; }
+  }
+  .site picture { display: block; }
+  .related { margin-top: 32px; font-size: 17px; }
+  .shero .note + .note { margin-top: 6px; }
 
   .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
   .crumbs a { color: var(--muted); }
@@ -376,7 +396,10 @@
   .bloglist li p { color: var(--muted); }
   .bloglist .date { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
   footer .svcs { display: flex; gap: 20px; flex-wrap: wrap; width: 100%; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.18); order: 3; }
-  @media (max-width: 720px) { .post, .bloglist { padding-top: 36px; } .post p, .post ul, .post ol { font-size: 17px; } }
+  .post .author { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .post .author h2 { font-size: 22px; margin: 0 0 8px; }
+  .post .author p { font-size: 16px; color: var(--muted); margin: 0; }
+  @media (max-width: 720px) { .post, .bloglist { padding-top: 36px; } .post p, .post ul, .post ol { font-size: 17px; } .post .cta .btns { flex-direction: column; align-items: center; } }
 </style>
 </head>
 <body>
@@ -410,7 +433,7 @@
     <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> &rsaquo; Articles</p>
       <h1>Articles</h1>
-      <p class="lede">Practical guides for small business owners on getting more customers, saving office time and getting found on Google.</p>
+      <p class="lede">Practical guides for small business owners on getting found on Google, winning more customers and keeping them coming back.</p>
       <ul><li><a href="/blog/how-to-get-more-google-reviews/"><p class="date">December 1, 2026</p><h2>How to Get More Google Reviews Without Being Pushy</h2><p>Who to ask, when to ask, what to say, and the Google rules that can get reviews removed.</p></a></li></ul>
     </div>
   </section>
@@ -422,11 +445,14 @@
     <div class="links">
       <a href="mailto:bmichaels@topsailsolutions.com">bmichaels@topsailsolutions.com</a>
       <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
       <span>© 2026 Topsail Solutions</span>
     </div>
-    <nav class="svcs" aria-label="Services"><a href="/operations-systems/">Operations systems</a><a href="/automation/">Automation</a><a href="/lead-replies/">Lead replies</a><a href="/websites/">Websites</a><a href="/seo-marketing/">SEO &amp; marketing</a><a href="/blog/">Articles</a></nav>
+    <nav class="svcs" aria-label="Services"><a href="/seo-marketing/">SEO &amp; reviews</a><a href="/websites/">Websites</a><a href="/crm/">CRMs</a><a href="/blog/">Articles</a></nav>
   </div>
 </footer>
+
+<div class="mbar"><a class="btn btn-solid" href="https://calendar.app.google/v4ggiAKEeKAygCyT6" target="_blank" rel="noopener">Book a free call</a></div>
 
 <script>
   (function () {
