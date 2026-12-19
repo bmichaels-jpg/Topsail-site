@@ -195,6 +195,54 @@
   .zip-msg.err { color: #B42318; }
   .powered { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
   .powered img { height: 21px; width: auto; }
+
+  /* a good ZIP draws the route to your door; booking steps slide */
+  .route { max-width: 520px; margin: 14px auto 0; display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 12px 16px; text-align: left; box-shadow: 0 24px 40px -30px rgba(15,23,42,.4); }
+  .route[hidden] { display: none; }
+  .route svg { flex: none; width: 150px; height: 46px; }
+  .route .road { fill: none; stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+  .route .trip { fill: none; stroke: #2563EB; stroke-width: 3; stroke-dasharray: 340; stroke-dashoffset: 0; stroke-linecap: round; }
+  .route b { display: block; font-size: 15px; } .route div > span { display: block; font-size: 14px; color: var(--muted); } .route small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .steps-bar div { transition: color .3s, border-color .3s; } .steps-bar div b { transition: background .3s, color .3s; }
+  @media (prefers-reduced-motion: no-preference) {
+    .route.go { animation: kl-up .4s ease-out both; } .route.go .trip { animation: kl-draw 1.4s ease-in-out .2s both; }
+    .panel.on { animation: kl-in .35s ease-out both; }
+    .note.show { animation: kl-up .35s ease-out both; }
+  }
+  @keyframes kl-draw { from { stroke-dashoffset: 340; } to { stroke-dashoffset: 0; } }
+  @keyframes kl-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes kl-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 520px) { .route svg { width: 96px; } }
+
+  /* Dec 18 redesign: real photos */
+  .hero { text-align: left; }
+  .h-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  .hero h1 { margin: 22px 0; }
+  .hero .lede { margin: 0 0 30px; }
+  .hero .zip { margin: 0; }
+  .hero .trust { justify-content: flex-start; }
+  .hero .route { margin: 14px 0 0; }
+  .h-art { position: relative; }
+  .h-art picture img { width: 100%; height: auto; aspect-ratio: 5 / 5.4; object-fit: cover; object-position: 55% 50%; border-radius: 28px; display: block; box-shadow: 0 40px 70px -40px rgba(15,23,42,.55); }
+  .fc { position: absolute; background: #fff; border-radius: 16px; padding: 12px 16px; box-shadow: 0 20px 40px -20px rgba(15,23,42,.45); }
+  .fc small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; } .fc b { font-size: 17px; }
+  .fc1 { left: -28px; top: 34px; }
+  .fc2 { right: -18px; bottom: 34px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; max-width: 230px; }
+  .fc2 i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--grad); position: relative; }
+  .fc2 i::after { content: ""; position: absolute; left: 10px; top: 8px; width: 7px; height: 12px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .who2 { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: center; max-width: 1040px; margin: 0 auto; }
+  .who2 .aud { grid-template-columns: 1fr; gap: 22px; max-width: none; margin: 0; }
+  .aud-ph { position: relative; aspect-ratio: 4 / 3.3; border-radius: 26px; overflow: hidden; background: var(--soft); }
+  .aud-ph picture { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+  .aud-ph picture.on { opacity: 1; }
+  .aud-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo2 { margin: 0; }
+  .photo2 img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 32px; display: block; }
+  .photo2 figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  @media (max-width: 960px) { .h-grid, .who2 { grid-template-columns: 1fr; gap: 40px; } .fc1 { left: 12px; } .fc2 { right: 12px; } }
+  @media (prefers-reduced-motion: no-preference) { .fc1 { animation: kl-float 6s ease-in-out infinite; } .fc2 { animation: kl-float 6s ease-in-out infinite 3s; } }
+  @keyframes kl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .aud-ph picture { transition: none; } }
 </style>
 </head>
 <body>
@@ -217,6 +265,8 @@
 <main>
   <section class="hero">
     <div class="wrap">
+      <div class="h-grid">
+      <div class="h-copy">
       <span class="chip">Mobile blood draws · Sample site</span>
       <h1>Lab work at your door, <span class="grad-text">booked in 3 taps.</span></h1>
       <p class="lede">A certified phlebotomist comes to your home, office or facility. No waiting room, no driving across town. Results go straight to your doctor.</p>
@@ -226,7 +276,19 @@
         <button class="btn btn-grad" type="submit">Check my area</button>
       </form>
       <p class="zip-msg" id="zipmsg" role="status"></p>
+      <div class="route" id="route" hidden>
+        <svg viewBox="0 0 320 90" aria-hidden="true"><path class="road" d="M30 62 C90 62 100 24 160 30 S250 66 290 34"/><path class="trip" d="M30 62 C90 62 100 24 160 30 S250 66 290 34"/>
+          <circle cx="30" cy="62" r="9" fill="#2563EB"/><path d="M290 22 l12 10 v14 h-24 v-14z" fill="#0B7271"/></svg>
+        <div><b>Next opening near <span id="routezip"></span></b><span>Tomorrow, 6:30 AM. A phlebotomist drives to you.</span><small>Sample times</small></div>
+      </div>
       <div class="trust"><span>Certified phlebotomists</span><span>Open 7 days</span><span>Draws from 6 AM</span></div>
+      </div>
+      <div class="h-art">
+        <picture><source srcset="/assets/samples/photos/lab-draw.webp" type="image/webp"><img src="/assets/samples/photos/lab-draw.jpg" alt="A phlebotomist in gloves drawing blood from a patient's arm" width="1600" height="900" fetchpriority="high"></picture>
+        <div class="fc fc1" aria-hidden="true"><small>Next opening</small><b>Tomorrow, 6:30 AM</b></div>
+        <div class="fc fc2" aria-hidden="true"><i></i><span>Results go straight to your doctor</span></div>
+      </div>
+      </div>
       <div class="stats">
         <div><b>★ Google</b><span>Your rating shows here</span></div>
         <div><b>$75</b><span>Routine draws from</span></div>
@@ -309,13 +371,13 @@
         <button role="tab" aria-selected="false" data-t="2">Facilities</button>
         <button role="tab" aria-selected="false" data-t="3">Employers</button>
       </div>
-      <div class="aud" role="tabpanel" id="aud"></div>
+      <div class="who2"><div class="aud-ph" aria-hidden="true"><picture class="on"><source srcset="/assets/samples/photos/lab-care-sm.webp" type="image/webp"><img src="/assets/samples/photos/lab-care-sm.jpg" alt="A caregiver smiling with an older woman at home" width="800" height="566" loading="lazy" decoding="async"></picture><picture><source srcset="/assets/samples/photos/lab-tubes-sm.webp" type="image/webp"><img src="/assets/samples/photos/lab-tubes-sm.jpg" alt="Rows of colored blood collection tubes" width="800" height="534" loading="lazy" decoding="async"></picture><picture><source srcset="/assets/samples/photos/lab-facility-sm.webp" type="image/webp"><img src="/assets/samples/photos/lab-facility-sm.jpg" alt="A caregiver helping residents at an assisted-living home" width="800" height="566" loading="lazy" decoding="async"></picture><picture><source srcset="/assets/samples/photos/lab-draw-sm.webp" type="image/webp"><img src="/assets/samples/photos/lab-draw-sm.jpg" alt="A blood draw in progress" width="800" height="450" loading="lazy" decoding="async"></picture></div><div class="aud" role="tabpanel" id="aud"></div></div>
     </div>
   </section>
 
   <section class="block" aria-labelledby="ex-h" style="padding-top:20px">
     <div class="wrap expect">
-      <div class="photo">Your team photo goes here</div>
+      <figure class="photo2"><picture><source srcset="/assets/samples/photos/lab-rack-sm.webp" type="image/webp"><img src="/assets/samples/photos/lab-rack-sm.jpg" alt="A gloved hand placing a blood sample in a tube rack" width="533" height="800" loading="lazy" decoding="async"></picture><figcaption>Sample photos from Unsplash. A real site uses the business's own team photos.</figcaption></figure>
       <div>
         <h2 id="ex-h" style="margin-bottom:30px">What to expect</h2>
         <ol class="tl">
@@ -376,8 +438,10 @@
       var inp = document.getElementById('zipin'), v = inp.value.trim(), m = document.getElementById('zipmsg'), f = document.getElementById('zipform');
       var ok = /^\d{5}$/.test(v);
       f.classList.toggle('err', !ok); m.classList.toggle('err', !ok);
-      if (ok) { inp.removeAttribute('aria-invalid'); m.textContent = 'Good news: we come to ' + v + '. Book a visit below.'; }
-      else { inp.setAttribute('aria-invalid', 'true'); m.textContent = 'Please enter a 5-digit ZIP code, like 35203.'; inp.focus(); }
+      var r = document.getElementById('route');
+      if (ok) { inp.removeAttribute('aria-invalid'); m.textContent = 'Good news: we come to ' + v + '. Book a visit below.';
+        document.getElementById('routezip').textContent = v; r.hidden = false; r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); }
+      else { r.hidden = true; inp.setAttribute('aria-invalid', 'true'); m.textContent = 'Please enter a 5-digit ZIP code, like 35203.'; inp.focus(); }
     });
     // option groups
     document.querySelectorAll('[data-group]').forEach(function (g) {
@@ -417,6 +481,7 @@
       var b = e.target.closest('button'); if (!b) return;
       this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
       tab(Number(b.dataset.t));
+      document.querySelectorAll('.aud-ph picture').forEach(function (p, i) { p.classList.toggle('on', i === Number(b.dataset.t)); });
     });
     tab(0);
   })();

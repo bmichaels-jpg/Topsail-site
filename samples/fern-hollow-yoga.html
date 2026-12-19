@@ -178,6 +178,44 @@
   }
   .powered { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
   .powered img { height: 21px; width: auto; }
+
+  /* the art breathes: 5 seconds in, 5 out */
+  .breath { position: absolute; top: 18px; left: 18px; display: flex; align-items: center; gap: 10px; background: rgba(247,242,234,.9); border-radius: 999px; padding: 7px 16px 7px 7px; font-size: 14px; font-weight: 500; color: var(--sage-dark); }
+  .breath i { width: 24px; height: 24px; border-radius: 50%; background: var(--sage); transform: scale(.75); }
+  .breath span { display: inline-grid; } .breath em { grid-area: 1 / 1; font-style: normal; }
+  .breath em + em { opacity: 0; }
+  .sched li { transition: background .2s; }
+  @media (prefers-reduced-motion: no-preference) {
+    .breath i { animation: fh-breathe 10s ease-in-out infinite; }
+    .breath em { animation: fh-in 10s infinite; } .breath em + em { animation-name: fh-out; }
+    .hero-art .p1 img { animation: fh-zoom 10s ease-in-out infinite; }
+    .arch .sun { transform-box: fill-box; transform-origin: center; animation: fh-sun 10s ease-in-out infinite; }
+    .arch .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: fh-sway 7s ease-in-out infinite alternate; }
+    .sched.anim li { animation: fh-row .5s ease-out both; }
+    .sched.anim li:nth-child(2) { animation-delay: .07s; } .sched.anim li:nth-child(3) { animation-delay: .14s; } .sched.anim li:nth-child(4) { animation-delay: .21s; }
+  }
+  @keyframes fh-breathe { 0%, 100% { transform: scale(.6); opacity: .7; } 45%, 50% { transform: scale(1); opacity: 1; } }
+  @keyframes fh-in { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes fh-out { 0%, 44% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes fh-sun { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.08) translateY(-6px); } }
+  @keyframes fh-zoom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+  @keyframes fh-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+  @keyframes fh-row { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Dec 18 redesign: real photos */
+  @media (min-width: 961px) { .hero .wrap { grid-template-columns: .95fr 1.05fr; } }
+  .teachers .ph.mono { background: var(--sand); display: grid; place-items: center; font-family: var(--serif); font-size: 64px; color: var(--sage-dark); max-width: 150px; }
+  .hero-art { position: relative; justify-self: stretch; }
+  .hero-art .p1 { display: block; overflow: hidden; border-radius: 28px; box-shadow: 0 40px 70px -45px rgba(46,42,37,.6); }
+  .hero-art .p1 img { width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 40% 50%; display: block; }
+  .hero-art .next { left: -36px; bottom: 40px; }
+  .classes article { padding: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); transition: transform .3s, box-shadow .3s; }
+  .classes article:hover { transform: translateY(-3px); box-shadow: 0 30px 40px -34px rgba(46,42,37,.55); }
+  .classes .ph img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .classes .in { padding: 22px 22px 24px; }
+  .photo-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 18px; }
+  @media (max-width: 720px) { .hero-art .next { left: 12px; bottom: 16px; } .hero-art .p1 img { aspect-ratio: 4 / 4; } }
+  @media (prefers-reduced-motion: reduce) { .classes article { transition: none; } }
 </style>
 </head>
 <body>
@@ -213,17 +251,9 @@
         </div>
         <p class="rating"><b>Google rating</b>&nbsp; Your real rating and review count show here</p>
       </div>
-      <div class="arch-wrap">
-        <div class="arch">
-          <svg viewBox="0 0 400 500" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-            <circle cx="290" cy="150" r="58" fill="#F3E3C7" opacity=".7"/>
-            <path d="M0 380 C80 330 150 350 210 330 C280 306 340 320 400 300 L400 500 L0 500Z" fill="#A58C6B" opacity=".55"/>
-            <path d="M0 420 C90 390 170 410 240 392 C310 374 360 390 400 380 L400 500 L0 500Z" fill="#8E7658" opacity=".6"/>
-            <g stroke="#6B7F5E" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"><path d="M70 500 C80 420 70 360 40 300"/><path d="M110 500 C112 430 130 380 160 330"/></g>
-            <g fill="#6B7F5E" opacity=".85"><ellipse cx="46" cy="330" rx="7" ry="16" transform="rotate(-30 46 330)"/><ellipse cx="62" cy="372" rx="7" ry="16" transform="rotate(-20 62 372)"/><ellipse cx="150" cy="350" rx="7" ry="16" transform="rotate(30 150 350)"/><ellipse cx="132" cy="392" rx="7" ry="16" transform="rotate(20 132 392)"/></g>
-          </svg>
-          <span class="ph">Studio photo goes here</span>
-        </div>
+      <div class="hero-art">
+        <picture class="p1"><source srcset="/assets/samples/photos/yoga-studio.webp" type="image/webp"><img src="/assets/samples/photos/yoga-studio.jpg" alt="A warm, wood-floored yoga studio with mats laid out under the windows" width="1600" height="1067" fetchpriority="high"></picture>
+        <div class="breath" aria-hidden="true"><i></i><span><em>Breathe in</em><em>Breathe out</em></span></div>
         <div class="next" aria-hidden="true">
           <small>Next class</small>
           <b>Slow Flow</b>
@@ -268,11 +298,12 @@
         <h2 id="cl-h">Find your practice</h2>
       </div>
       <div class="classes">
-        <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6B7F5E" stroke-width="1.6" stroke-linecap="round"><path d="M3 15c3-4 6-4 9 0s6 4 9 0"/><path d="M3 10c3-4 6-4 9 0s6 4 9 0" opacity=".5"/></svg></div><h3>Slow Flow</h3><p>Gentle movement linked with the breath. A calm way to start or end the day.</p><span class="tag">All levels</span></article>
-        <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6B7F5E" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><h3>Vinyasa</h3><p>A steady, warming flow that builds strength and focus. Expect to sweat a little.</p><span class="tag">Some experience</span></article>
-        <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6B7F5E" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></div><h3>Yin &amp; Restore</h3><p>Long, supported holds with props. Deep rest for busy minds and tight hips.</p><span class="tag">All levels</span></article>
-        <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6B7F5E" stroke-width="1.6" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 11c-3 0-5-2-5-5 3 0 5 2 5 5zM12 11c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg></div><h3>Beginners</h3><p>The basics, slowly and clearly: poses, breathing and how to use props.</p><span class="tag">New to yoga</span></article>
+        <article><picture class="ph"><source srcset="/assets/samples/photos/yoga-class-sm.webp" type="image/webp"><img src="/assets/samples/photos/yoga-class-sm.jpg" alt="People folding forward on their mats in a bright studio" width="800" height="534" loading="lazy" decoding="async"></picture><div class="in"><h3>Slow Flow</h3><p>Gentle movement linked with the breath. A calm way to start or end the day.</p><span class="tag">All levels</span></div></article>
+        <article><picture class="ph"><source srcset="/assets/samples/photos/yoga-stretch-sm.webp" type="image/webp"><img src="/assets/samples/photos/yoga-stretch-sm.jpg" alt="A row of students stretching on their mats" width="533" height="800" loading="lazy" decoding="async"></picture><div class="in"><h3>Vinyasa</h3><p>A steady, warming flow that builds strength and focus. Expect to sweat a little.</p><span class="tag">Some experience</span></div></article>
+        <article><picture class="ph"><source srcset="/assets/samples/photos/yoga-meditate-sm.webp" type="image/webp"><img src="/assets/samples/photos/yoga-meditate-sm.jpg" alt="A student sitting cross-legged at sunset" width="688" height="800" loading="lazy" decoding="async"></picture><div class="in"><h3>Yin &amp; Restore</h3><p>Long, supported holds with props. Deep rest for busy minds and tight hips.</p><span class="tag">All levels</span></div></article>
+        <article><picture class="ph"><source srcset="/assets/samples/photos/yoga-mat-sm.webp" type="image/webp"><img src="/assets/samples/photos/yoga-mat-sm.jpg" alt="Bare feet on a green yoga mat" width="800" height="534" loading="lazy" decoding="async"></picture><div class="in"><h3>Beginners</h3><p>The basics, slowly and clearly: poses, breathing and how to use props.</p><span class="tag">New to yoga</span></div></article>
       </div>
+      <p class="photo-note">Sample photos from Unsplash. A real site uses the studio's own.</p>
     </div>
   </section>
 
@@ -317,9 +348,9 @@
         <h2 id="te-h">The people who'll guide you</h2>
       </div>
       <div class="teachers">
-        <div><div class="ph" aria-hidden="true"></div><b>Ana</b><span>Slow Flow · Yin</span></div>
-        <div><div class="ph" aria-hidden="true"></div><b>Marcus</b><span>Vinyasa</span></div>
-        <div><div class="ph" aria-hidden="true"></div><b>Lena</b><span>Beginners · Restore</span></div>
+        <div><div class="ph mono" aria-hidden="true">A</div><b>Ana</b><span>Slow Flow · Yin</span></div>
+        <div><div class="ph mono" aria-hidden="true">M</div><b>Marcus</b><span>Vinyasa</span></div>
+        <div><div class="ph mono" aria-hidden="true">L</div><b>Lena</b><span>Beginners · Restore</span></div>
       </div>
       <p class="teachers-note">On a real site, this shows the studio's own teachers and photos.</p>
     </div>
@@ -376,6 +407,7 @@
       list.innerHTML = week[d].map(function (c) {
         return '<li><span class="t">' + c[0] + '<small>' + c[1] + '</small></span><span class="c"><b>' + esc(c[2]) + '<span class="lvl">' + c[4] + '</span></b><span>with ' + c[3] + '</span></span><button type="button">Book</button></li>';
       }).join('');
+      list.classList.remove('anim'); void list.offsetWidth; list.classList.add('anim');
     }
     document.querySelector('.days').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
