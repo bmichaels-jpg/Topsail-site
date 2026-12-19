@@ -119,7 +119,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mbar { transition: none; } }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; display: block; }
   a { color: var(--navy); }
@@ -419,8 +419,9 @@
   /* sticky call-to-action on phones (launch checklist 11) */
   .mbar { display: none; }
   @media (max-width: 720px) {
-    .mbar { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; }
-    .mbar .btn { display: block; text-align: center; box-shadow: 0 12px 28px -10px rgba(5,32,75,.55); }
+    .mbar { display: block; position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; opacity: 0; transform: translateY(140%); pointer-events: none; transition: opacity .3s, transform .3s; }
+    .mbar.on { opacity: 1; transform: none; pointer-events: auto; }
+    .mbar .btn { padding: 12px 20px; font-size: 15px; min-height: 44px; box-shadow: 0 12px 28px -10px rgba(5,32,75,.55); }
     body { padding-bottom: 84px; }
   }
   .site picture { display: block; }
@@ -552,7 +553,7 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>Your next customer is looking for you. <span class="l2">Will they find you?</span></h1>
+        <h1 style="text-wrap: balance">Your next customer is looking. <span class="l2">Will they find you?</span></h1>
         <p class="lede">Topsail Solutions gets your business found on Google, turns visitors into calls and bookings, and makes sure every lead and customer gets followed up.</p>
         <div class="ctas">
           <a class="btn btn-solid" href="https://calendar.app.google/v4ggiAKEeKAygCyT6" target="_blank" rel="noopener">Get a free Google check</a>
@@ -886,6 +887,15 @@
     var top = document.getElementById('top');
     function mark() { top.classList.toggle('scrolled', window.scrollY > 8); }
     window.addEventListener('scroll', mark, { passive: true }); mark();
+    /* phone booking button: shown only once the page's own booking buttons are out of view */
+    var mb = document.querySelector('.mbar');
+    if (mb && 'IntersectionObserver' in window) {
+      var inView = new Set();
+      var upd = function () { mb.classList.toggle('on', window.scrollY > 400 && inView.size === 0); };
+      var mbObs = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) inView.add(en.target); else inView.delete(en.target); }); upd(); });
+      document.querySelectorAll('.hero .ctas, .shero .ctas, .post .cta, .call, footer').forEach(function (el) { mbObs.observe(el); });
+      window.addEventListener('scroll', upd, { passive: true });
+    }
 
     // phone menu: opens under the header, closes on a choice, Escape, or widening the screen
     var btn = top.querySelector('.menu-btn'), panel = document.getElementById('mnav'), lbl = btn.querySelector('.lbl');
